@@ -3,7 +3,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it } from "vite-plus/test"
 
 import { sourceManifest } from "./agent-sources.mjs"
 import { buildAgentCatalogSnapshot, discoverCanonicalAgentEntries } from "./sync-agents.mjs"
@@ -74,7 +74,7 @@ describe("sync-agents discovery pipeline", () => {
           syncedAgents: 1,
           stargazerCount: 8,
         }),
-      ])
+      ]),
     )
   })
 
@@ -141,8 +141,14 @@ describe("sync-agents discovery pipeline", () => {
           submodulePath: "vendor/recursive-source",
           pathPatterns: ["**/*.md"],
           files: {
-            "architecture/api-designer.md": { name: "api-designer", description: "API design specialist." },
-            "marketing/api-designer.md": { name: "api-designer", description: "Marketing API writer." },
+            "architecture/api-designer.md": {
+              name: "api-designer",
+              description: "API design specialist.",
+            },
+            "marketing/api-designer.md": {
+              name: "api-designer",
+              description: "Marketing API writer.",
+            },
           },
         }),
       ],
@@ -219,7 +225,7 @@ describe("sync-agents discovery pipeline", () => {
           stargazerCount: null,
           warningCount: 1,
         }),
-      ])
+      ]),
     )
   })
 
@@ -265,10 +271,7 @@ describe("sync-agents discovery pipeline", () => {
       }),
     })
 
-    expect(snapshot.items.map((item) => item.agentId).sort()).toEqual([
-      "get-shit-done-gsd-planner",
-      "legacy-source-gsd-planner",
-    ])
+    expect(snapshot.items.map((item) => item.agentId).sort()).toEqual(["get-shit-done-gsd-planner", "legacy-source-gsd-planner"])
     expect(snapshot.items.map((item) => item.sourceAgentId)).toEqual(["gsd-planner", "gsd-planner"])
   })
 
@@ -282,8 +285,14 @@ describe("sync-agents discovery pipeline", () => {
           submodulePath: "vendor/collision-source",
           pathPatterns: ["**/*.md"],
           files: {
-            "quality/code-reviewer.md": { name: "code-reviewer", description: "Code review specialist." },
-            "quality/code_reviewer.md": { name: "code-reviewer", description: "Alternate code review specialist." },
+            "quality/code-reviewer.md": {
+              name: "code-reviewer",
+              description: "Code review specialist.",
+            },
+            "quality/code_reviewer.md": {
+              name: "code-reviewer",
+              description: "Alternate code review specialist.",
+            },
           },
         }),
       ],
@@ -363,7 +372,10 @@ describe("sync-agents discovery pipeline", () => {
           pathPatterns: ["first-party/agents/*.md"],
           canonicalBaseDir: "first-party/agents",
           files: {
-            "first-party/agents/taciturn.md": { name: "taciturn", description: "Silent execution." },
+            "first-party/agents/taciturn.md": {
+              name: "taciturn",
+              description: "Silent execution.",
+            },
           },
         }),
       ],
@@ -411,7 +423,10 @@ describe("sync-agents discovery pipeline", () => {
           pathPatterns: ["first-party/agents/*.md"],
           canonicalBaseDir: "first-party/agents",
           files: {
-            "first-party/agents/taciturn.md": { name: "taciturn", description: "Silent execution." },
+            "first-party/agents/taciturn.md": {
+              name: "taciturn",
+              description: "Silent execution.",
+            },
           },
         }),
       ],
@@ -423,7 +438,7 @@ describe("sync-agents discovery pipeline", () => {
         repoRootPath: repoRoot,
         startedAt: "2026-03-25T00:00:00.000Z",
         sourceMetricsFetcher: createMockSourceMetricsFetcher({}),
-      })
+      }),
     ).rejects.toThrow("missing-vendor")
   })
 
@@ -452,7 +467,10 @@ describe("sync-agents discovery pipeline", () => {
           pathPatterns: ["first-party/agents/*.md"],
           canonicalBaseDir: "first-party/agents",
           files: {
-            "first-party/agents/taciturn.md": { name: "taciturn", description: "Silent execution." },
+            "first-party/agents/taciturn.md": {
+              name: "taciturn",
+              description: "Silent execution.",
+            },
           },
         }),
       ],
@@ -488,7 +506,7 @@ describe("sync-agents discovery pipeline", () => {
           available: true,
           syncedAgents: 1,
         }),
-      ])
+      ]),
     )
   })
 
@@ -503,7 +521,10 @@ describe("sync-agents discovery pipeline", () => {
           pathPatterns: ["first-party/agents/*.md"],
           canonicalBaseDir: "first-party/agents",
           files: {
-            "first-party/agents/taciturn.md": { name: "taciturn", description: "Silent execution." },
+            "first-party/agents/taciturn.md": {
+              name: "taciturn",
+              description: "Silent execution.",
+            },
           },
         }),
       ],
@@ -642,18 +663,13 @@ function createMockSourceMetricsFetcher(stargazerCounts = {}) {
         source.id,
         {
           stargazerCount: stargazerCounts[source.id] ?? null,
-          stargazerCountLastFetchedAt:
-            typeof stargazerCounts[source.id] === "number" ? fetchedAt : null,
+          stargazerCountLastFetchedAt: typeof stargazerCounts[source.id] === "number" ? fetchedAt : null,
         },
-      ])
+      ]),
     )
 }
 
 async function writeAgentFile(filePath, attributes) {
   await fs.mkdir(path.dirname(filePath), { recursive: true })
-  await fs.writeFile(
-    filePath,
-    `---\nname: ${attributes.name}\ndescription: ${attributes.description}\n---\n\n# ${attributes.name}\n\n${attributes.description}\n`,
-    "utf8"
-  )
+  await fs.writeFile(filePath, `---\nname: ${attributes.name}\ndescription: ${attributes.description}\n---\n\n# ${attributes.name}\n\n${attributes.description}\n`, "utf8")
 }

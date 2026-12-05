@@ -19,19 +19,7 @@ type AgentDetailPanelProps = {
   onRetry: () => void
 }
 
-export function AgentDetailPanel({
-  drawer,
-  locale,
-  messages,
-  mode,
-  copyLinkState,
-  copyOriginalState,
-  onClose,
-  onCopyLink,
-  onCopyOriginal,
-  onSelectLanguage,
-  onRetry,
-}: AgentDetailPanelProps) {
+export function AgentDetailPanel({ drawer, locale, messages, mode, copyLinkState, copyOriginalState, onClose, onCopyLink, onCopyOriginal, onSelectLanguage, onRetry }: AgentDetailPanelProps) {
   const isMobile = mode === "mobile"
   const wrapperClassName = isMobile
     ? "mobile-detail-sheet fixed inset-0 z-50 overflow-y-auto bg-[color:var(--surface-base)] px-4 pb-6 pt-4 lg:hidden"
@@ -50,9 +38,7 @@ export function AgentDetailPanel({
         <div className="rounded-[1.75rem] border border-[color:var(--section-border)] bg-[color:var(--section-surface)] px-5 py-5 text-[color:var(--section-text)]">
           <div>
             <p className="font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[color:var(--section-muted)]">404</p>
-            <h2 className="mt-3 font-display text-[2.4rem] leading-[0.94] tracking-[-0.04em] text-[color:var(--section-text)]">
-              {messages.detailNotFoundTitle}
-            </h2>
+            <h2 className="mt-3 font-display text-[2.4rem] leading-[0.94] tracking-[-0.04em] text-[color:var(--section-text)]">{messages.detailNotFoundTitle}</h2>
           </div>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -71,27 +57,10 @@ export function AgentDetailPanel({
   const fallbackLanguage = isReady ? drawer.view.fallbackLanguage : drawer.fallbackLanguage
   const source: SourceMeta | null = isReady ? drawer.view.source : drawer.source
 
-  const copyLabel =
-    copyLinkState === "done"
-      ? messages.copied
-      : copyLinkState === "failed"
-        ? messages.copyFailed
-        : messages.copyLink
-  const copyOriginalLabel =
-    copyOriginalState === "done"
-      ? messages.copied
-      : copyOriginalState === "failed"
-        ? messages.copyFailed
-        : messages.copyOriginal
-  const lastSyncedLabel = source
-    ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(source.lastSyncedAt))
-    : "n/a"
-  const typeLabel =
-    item.type === "reviewer"
-      ? messages.typeReviewer
-      : item.type === "build-resolver"
-        ? messages.typeBuildResolver
-        : humanizeCatalogValue(item.type)
+  const copyLabel = copyLinkState === "done" ? messages.copied : copyLinkState === "failed" ? messages.copyFailed : messages.copyLink
+  const copyOriginalLabel = copyOriginalState === "done" ? messages.copied : copyOriginalState === "failed" ? messages.copyFailed : messages.copyOriginal
+  const lastSyncedLabel = source ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(source.lastSyncedAt)) : "n/a"
+  const typeLabel = item.type === "reviewer" ? messages.typeReviewer : item.type === "build-resolver" ? messages.typeBuildResolver : humanizeCatalogValue(item.type)
   const sourceUrl = isReady ? drawer.view.activeVariant.sourceUrl : item.sourceUrl
 
   return (
@@ -166,14 +135,7 @@ export function AgentDetailPanel({
           <button type="button" data-copy-action="link" className="secondary-button" onClick={onCopyLink}>
             {copyLabel}
           </button>
-          <button
-            type="button"
-            data-copy-action="raw"
-            className="secondary-button"
-            onClick={onCopyOriginal}
-            disabled={!isReady}
-            aria-disabled={!isReady || undefined}
-          >
+          <button type="button" data-copy-action="raw" className="secondary-button" onClick={onCopyOriginal} disabled={!isReady} aria-disabled={!isReady || undefined}>
             {copyOriginalLabel}
           </button>
           <a className="secondary-link" href={buildAgentLanguagePath(item, activeLanguage)}>

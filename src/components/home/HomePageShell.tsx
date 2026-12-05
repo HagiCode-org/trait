@@ -57,9 +57,7 @@ export function HomePageShell({ featuredByLocale, sources, metrics, initialLocal
           <p className="font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[color:var(--muted-ink)]">{messages.homeEyebrow}</p>
           <div className="mt-5 grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] xl:items-end">
             <div>
-              <h1 className="max-w-4xl font-display text-[clamp(3.4rem,8vw,8.25rem)] leading-[0.92] tracking-[-0.06em] text-[color:var(--ink-strong)]">
-                {messages.homeTitle}
-              </h1>
+              <h1 className="max-w-4xl font-display text-[clamp(3.4rem,8vw,8.25rem)] leading-[0.92] tracking-[-0.06em] text-[color:var(--ink-strong)]">{messages.homeTitle}</h1>
               <p className="mt-5 max-w-3xl text-base leading-8 text-[color:var(--ink-soft)] sm:text-[1.125rem]">{messages.homeSummary}</p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a className="primary-button" href="/agents/">
@@ -86,15 +84,9 @@ export function HomePageShell({ featuredByLocale, sources, metrics, initialLocal
           href="/agents/"
         >
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center">
-            <p className="gallery-spotlight-chip font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[color:var(--section-text)]">
-              {messages.homeGalleryEyebrow}
-            </p>
-            <h2 className="mt-5 font-display text-[clamp(2.9rem,6vw,5rem)] leading-[0.92] tracking-[-0.05em] text-[color:var(--section-text)]">
-              {messages.homeFeaturedTitle}
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-[color:var(--section-muted)] sm:text-[1rem]">
-              {messages.homeFeaturedSummary}
-            </p>
+            <p className="gallery-spotlight-chip font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[color:var(--section-text)]">{messages.homeGalleryEyebrow}</p>
+            <h2 className="mt-5 font-display text-[clamp(2.9rem,6vw,5rem)] leading-[0.92] tracking-[-0.05em] text-[color:var(--section-text)]">{messages.homeFeaturedTitle}</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-[color:var(--section-muted)] sm:text-[1rem]">{messages.homeFeaturedSummary}</p>
             <span className="gallery-spotlight-cta ghost-button mt-7 inline-flex items-center gap-2">
               {messages.homePrimaryCta}
               <span aria-hidden="true" className="gallery-spotlight-arrow">
@@ -104,15 +96,9 @@ export function HomePageShell({ featuredByLocale, sources, metrics, initialLocal
           </div>
         </a>
 
-        <section
-          data-testid="home-gallery-grid"
-          className="rounded-[2.25rem] border border-[color:var(--line-soft)] bg-[color:var(--surface-card)] p-5 sm:p-6 lg:p-8"
-        >
+        <section data-testid="home-gallery-grid" className="rounded-[2.25rem] border border-[color:var(--line-soft)] bg-[color:var(--surface-card)] p-5 sm:p-6 lg:p-8">
           <div className="overflow-hidden">
-            <div
-              className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{ transform: `translateX(-${normalizedActiveSlide * 100}%)` }}
-            >
+            <div className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: `translateX(-${normalizedActiveSlide * 100}%)` }}>
               {featuredSlides.map((slideItems, slideIndex) => (
                 <div key={`${locale}-${slideIndex}`} className="min-w-full">
                   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -137,10 +123,7 @@ export function HomePageShell({ featuredByLocale, sources, metrics, initialLocal
                             </div>
                             <div className="mt-auto flex items-center justify-between gap-3 border-t border-[color:var(--line-soft)] pt-4 text-[0.78rem] text-[color:var(--muted-ink)]">
                               <span>{humanizeCatalogValue(card.type)}</span>
-                              <span
-                                aria-hidden="true"
-                                className="font-display text-[color:var(--ink-strong)] transition-transform duration-200 group-hover:translate-x-1"
-                              >
+                              <span aria-hidden="true" className="font-display text-[color:var(--ink-strong)] transition-transform duration-200 group-hover:translate-x-1">
                                 -&gt;
                               </span>
                             </div>
@@ -177,9 +160,7 @@ export function HomePageShell({ featuredByLocale, sources, metrics, initialLocal
           <div className="flex flex-col gap-3 border-b border-[color:var(--section-border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[color:var(--section-muted)]">{messages.homeMetricSources}</p>
-              <h2 className="mt-3 font-display text-[clamp(2.8rem,5vw,4.6rem)] leading-[0.94] tracking-[-0.05em] text-[color:var(--section-text)]">
-                {messages.homeSourcesTitle}
-              </h2>
+              <h2 className="mt-3 font-display text-[clamp(2.8rem,5vw,4.6rem)] leading-[0.94] tracking-[-0.05em] text-[color:var(--section-text)]">{messages.homeSourcesTitle}</h2>
             </div>
             <span className="ghost-button !min-h-0 !px-4 !py-2 !text-xs">{`${sources.length} ${messages.homeMetricSources}`}</span>
           </div>
@@ -226,7 +207,6 @@ export function HomePageShell({ featuredByLocale, sources, metrics, initialLocal
           </div>
         </section>
       </main>
-
     </div>
   )
 }
@@ -239,24 +219,10 @@ function formatMetricValue(value: number | null, locale: UiLocale) {
   return new Intl.NumberFormat(locale).format(value)
 }
 
-function MetricCard({
-  label,
-  value,
-  compact = false,
-  tone = "default",
-}: {
-  label: string
-  value: string
-  compact?: boolean
-  tone?: "default" | "contrast"
-}) {
+function MetricCard({ label, value, compact = false, tone = "default" }: { label: string; value: string; compact?: boolean; tone?: "default" | "contrast" }) {
   return (
     <div
-      className={[
-        "metric-chip rounded-[1.5rem] border",
-        tone === "contrast" ? "text-[color:var(--section-text)]" : "text-[color:var(--ink-strong)]",
-        compact ? "px-4 py-3" : "px-5 py-4",
-      ].join(" ")}
+      className={["metric-chip rounded-[1.5rem] border", tone === "contrast" ? "text-[color:var(--section-text)]" : "text-[color:var(--ink-strong)]", compact ? "px-4 py-3" : "px-5 py-4"].join(" ")}
       style={
         tone === "contrast"
           ? {
@@ -266,12 +232,7 @@ function MetricCard({
           : undefined
       }
     >
-      <p
-        className={[
-          "font-display text-[0.68rem] font-medium uppercase tracking-[0.14em]",
-          tone === "contrast" ? "text-[color:var(--section-muted)]" : "text-[color:var(--muted-ink)]",
-        ].join(" ")}
-      >
+      <p className={["font-display text-[0.68rem] font-medium uppercase tracking-[0.14em]", tone === "contrast" ? "text-[color:var(--section-muted)]" : "text-[color:var(--muted-ink)]"].join(" ")}>
         {label}
       </p>
       <p

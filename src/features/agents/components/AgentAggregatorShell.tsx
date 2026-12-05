@@ -5,12 +5,7 @@ import type { LocaleMessages } from "@/i18n/locales/en"
 import { formatMessage } from "@/i18n/use-locale"
 import type { SearchStatus } from "@/lib/search-index"
 import { captureSiteEvent } from "@/lib/posthog-events"
-import {
-  buildDetailLink,
-  humanizeCatalogValue,
-  type CatalogFilterOptions,
-  type DrawerState,
-} from "@/lib/route-projection"
+import { buildDetailLink, humanizeCatalogValue, type CatalogFilterOptions, type DrawerState } from "@/lib/route-projection"
 
 import { SiteHeader } from "@/components/site/SiteHeader"
 
@@ -72,22 +67,12 @@ export function AgentAggregatorShell({
   onRetryDetail,
   onRetrySearch,
 }: AgentAggregatorShellProps) {
-  const resultLabel =
-    results.length === 1
-      ? messages.resultCount_one
-      : formatMessage(messages.resultCount_other, { count: results.length })
-  const detailLink = routeState.detail.agentId
-    ? buildDetailLink(routeState, routeState.detail.agentId, routeState.detail.language)
-    : null
+  const resultLabel = results.length === 1 ? messages.resultCount_one : formatMessage(messages.resultCount_other, { count: results.length })
+  const detailLink = routeState.detail.agentId ? buildDetailLink(routeState, routeState.detail.agentId, routeState.detail.language) : null
   const hasContextualDetail = drawer !== null
   const activeAgentId = drawer && drawer.status !== "not-found" ? (drawer.status === "ready" ? drawer.view.item.agentId : drawer.item.agentId) : null
 
-  const settledFilterKey = JSON.stringify([
-    filterState.query,
-    filterState.sourceId,
-    filterState.contentLanguage,
-    filterState.agentType,
-  ])
+  const settledFilterKey = JSON.stringify([filterState.query, filterState.sourceId, filterState.contentLanguage, filterState.agentType])
   const resultsCount = results.length
   // The first render sets the baseline and never sends an event.
   const lastSettledFilterKeyRef = useRef(settledFilterKey)
@@ -117,9 +102,7 @@ export function AgentAggregatorShell({
           <div data-testid="catalog-workbench">
             <div>
               <p className="font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[color:var(--muted-ink)]">{messages.filtersTitle}</p>
-              <h1 className="mt-4 font-display text-[clamp(3rem,6vw,5.5rem)] leading-[0.92] tracking-[-0.06em] text-[color:var(--ink-strong)]">
-                {messages.catalogTitle}
-              </h1>
+              <h1 className="mt-4 font-display text-[clamp(3rem,6vw,5.5rem)] leading-[0.92] tracking-[-0.06em] text-[color:var(--ink-strong)]">{messages.catalogTitle}</h1>
               <p className="mt-4 max-w-3xl text-sm leading-7 text-[color:var(--ink-soft)] sm:text-[1rem]">{messages.catalogIntro}</p>
             </div>
 
@@ -136,7 +119,9 @@ export function AgentAggregatorShell({
               </label>
 
               <div className="flex flex-wrap items-center gap-2 xl:justify-end">
-                <span className="status-pill" data-testid="result-summary">{resultLabel}</span>
+                <span className="status-pill" data-testid="result-summary">
+                  {resultLabel}
+                </span>
                 <button type="button" className="secondary-button" onClick={onResetFilters}>
                   {messages.resetFilters}
                 </button>
@@ -144,11 +129,7 @@ export function AgentAggregatorShell({
             </div>
 
             {searchStatus.state === "loading" || searchStatus.state === "incomplete" ? (
-              <div
-                className="mt-3 flex flex-wrap items-center gap-3 text-sm text-[color:var(--ink-soft)]"
-                data-testid="search-status"
-                data-search-state={searchStatus.state}
-              >
+              <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-[color:var(--ink-soft)]" data-testid="search-status" data-search-state={searchStatus.state}>
                 {searchStatus.state === "loading" ? (
                   <span role="status" aria-live="polite">
                     {formatMessage(messages.searchStatusLoading, { loaded: searchStatus.loaded, total: searchStatus.total })}
@@ -190,13 +171,7 @@ export function AgentAggregatorShell({
                 onSelect={(value) => onTypeChange(value as FilterState["agentType"])}
                 minCount={2}
                 bodyClassName="max-h-44 overflow-y-auto pr-1 xl:max-h-52"
-                transformLabel={(value) =>
-                  value === "reviewer"
-                    ? messages.typeReviewer
-                    : value === "build-resolver"
-                      ? messages.typeBuildResolver
-                      : humanizeCatalogValue(value)
-                }
+                transformLabel={(value) => (value === "reviewer" ? messages.typeReviewer : value === "build-resolver" ? messages.typeBuildResolver : humanizeCatalogValue(value))}
               />
             </div>
 
@@ -205,9 +180,7 @@ export function AgentAggregatorShell({
                 {messages.catalogSummary}
               </span>
               {detailLink ? (
-                <span className="truncate rounded-full border border-[color:var(--line-soft)] bg-transparent px-3 py-2 text-[0.78rem] text-[color:var(--ink-soft)]">
-                  {detailLink}
-                </span>
+                <span className="truncate rounded-full border border-[color:var(--line-soft)] bg-transparent px-3 py-2 text-[0.78rem] text-[color:var(--ink-soft)]">{detailLink}</span>
               ) : null}
             </div>
           </div>
@@ -215,27 +188,16 @@ export function AgentAggregatorShell({
 
         <section className="rounded-[2.25rem] border border-[color:var(--line-soft)] bg-[color:var(--surface-card)] p-4 sm:p-5 lg:p-6">
           <div className="flex flex-col gap-2 border-b border-[color:var(--line-soft)] pb-4 sm:flex-row sm:items-end sm:justify-between">
-            <span className="font-display text-[0.78rem] font-medium uppercase tracking-[0.12em] text-[color:var(--muted-ink)]">
-              {detailLink ?? resultLabel}
-            </span>
+            <span className="font-display text-[0.78rem] font-medium uppercase tracking-[0.12em] text-[color:var(--muted-ink)]">{detailLink ?? resultLabel}</span>
           </div>
 
           <div className="mt-4">
             {results.length === 0 ? (
               <CatalogEmptyState messages={messages} onReset={onResetFilters} />
             ) : (
-              <div
-                className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 [content-visibility:auto]"
-                data-testid="catalog-grid"
-              >
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 [content-visibility:auto]" data-testid="catalog-grid">
                 {results.map((item) => (
-                  <AgentCard
-                    key={item.agentId}
-                    item={item}
-                    isActive={item.agentId === activeAgentId}
-                    messages={messages}
-                    onOpen={onOpenAgent}
-                  />
+                  <AgentCard key={item.agentId} item={item} isActive={item.agentId === activeAgentId} messages={messages} onOpen={onOpenAgent} />
                 ))}
               </div>
             )}
@@ -245,12 +207,7 @@ export function AgentAggregatorShell({
 
       {hasContextualDetail ? (
         <>
-          <button
-            type="button"
-            aria-label={messages.closeDetail}
-            className="detail-backdrop fixed inset-0 z-30 hidden bg-[color:var(--surface-overlay)] lg:block"
-            onClick={onCloseDetail}
-          />
+          <button type="button" aria-label={messages.closeDetail} className="detail-backdrop fixed inset-0 z-30 hidden bg-[color:var(--surface-overlay)] lg:block" onClick={onCloseDetail} />
           <div className="pointer-events-none fixed inset-y-0 right-0 z-40 hidden w-full justify-end p-3 lg:flex xl:p-4">
             <div className="pointer-events-auto flex h-full w-[90vw] max-w-[90vw]" data-testid="desktop-detail-layer">
               <AgentDetailPanel

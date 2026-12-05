@@ -89,7 +89,7 @@ export function loadSearchShard(shard: Pick<SearchShardDescriptor, "url">, fetch
     (error: unknown) => {
       inFlightShards.delete(shard.url)
       throw error
-    }
+    },
   )
 
   inFlightShards.set(shard.url, request)
@@ -128,15 +128,11 @@ async function fetchShardWithRetry(url: string, fetchImpl: typeof fetch): Promis
  * Starts shard loading when `active` (a non-empty trimmed query) is true. Returns the merged
  * full text available so far, a status for the search field, and `retry` for failed shards.
  */
-export function useSearchIndex({
-  active,
-  contentLanguage,
-  shards,
-}: {
-  active: boolean
-  contentLanguage: ContentLanguage | "all"
-  shards: SearchShardDescriptor[]
-}): { fullText: ReadonlyMap<string, string>; status: SearchStatus; retry: () => void } {
+export function useSearchIndex({ active, contentLanguage, shards }: { active: boolean; contentLanguage: ContentLanguage | "all"; shards: SearchShardDescriptor[] }): {
+  fullText: ReadonlyMap<string, string>
+  status: SearchStatus
+  retry: () => void
+} {
   const required = useMemo(() => (active ? selectShardsForSearch(shards, contentLanguage) : []), [active, contentLanguage, shards])
   // Bumped when a shard settles, to re-render; the loaded shards themselves live in the module cache.
   const [, setRevision] = useState(0)
@@ -161,7 +157,7 @@ export function useSearchIndex({
           if (!cancelled) {
             setFailedUrls((previous) => new Set(previous).add(shard.url))
           }
-        }
+        },
       )
     }
 
@@ -175,7 +171,7 @@ export function useSearchIndex({
     required.flatMap((shard) => {
       const entries = loadedShards.get(shard.url)
       return entries ? [entries] : []
-    })
+    }),
   )
 
   const loaded = required.filter((shard) => loadedShards.has(shard.url)).length

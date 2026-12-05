@@ -7,10 +7,7 @@ type CatalogEmptyStateProps = {
 
 export function CatalogEmptyState({ messages, onReset }: CatalogEmptyStateProps) {
   return (
-    <div
-      className="rounded-[2rem] border border-dashed border-[color:var(--line-strong)] bg-[color:var(--surface-muted)] px-5 py-7 sm:px-6"
-      data-testid="catalog-empty-state"
-    >
+    <div className="rounded-[2rem] border border-dashed border-[color:var(--line-strong)] bg-[color:var(--surface-muted)] px-5 py-7 sm:px-6" data-testid="catalog-empty-state">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="max-w-2xl">
           <p className="font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[color:var(--muted-ink)]">Empty result</p>

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { agentCatalogSnapshot } from "@/data/trait-catalog"
 import { buildCatalogMeta, buildEntryPayload, buildListItems } from "@/lib/catalog-loader"
@@ -26,7 +26,10 @@ describe("route-projection", () => {
     expect(filterOptions.sources.find((option) => option.value === "everything-claude-code")?.count).toBe(everythingCount)
     expect(filterOptions.languages.find((option) => option.value === "ja-JP")?.count).toBeGreaterThan(0)
     expect(filterOptions.types.find((option) => option.value === "planner")?.count).toBeGreaterThan(0)
-    expect(filterOptions.sources[0]).toEqual({ value: "all", count: agentCatalogSnapshot.items.length })
+    expect(filterOptions.sources[0]).toEqual({
+      value: "all",
+      count: agentCatalogSnapshot.items.length,
+    })
   })
 
   it("supports combined keyword, source, language, and dynamic type filters", () => {
@@ -37,7 +40,7 @@ describe("route-projection", () => {
         contentLanguage: "ja-JP",
         agentType: "planner",
       },
-      listItems
+      listItems,
     )
 
     expect(result.map((item) => item.agentId)).toContain("planner")
@@ -50,7 +53,12 @@ describe("route-projection", () => {
     const item = listItems[0]
     const bodyOnlyPhrase = "zzqx-body-only-phrase"
     const fullText = new Map([[item.agentId, `${item.name.toLowerCase()} ${bodyOnlyPhrase}`]])
-    const filters = { query: bodyOnlyPhrase, sourceId: "all", contentLanguage: "all", agentType: "all" } as const
+    const filters = {
+      query: bodyOnlyPhrase,
+      sourceId: "all",
+      contentLanguage: "all",
+      agentType: "all",
+    } as const
 
     expect(queryCatalog(filters, listItems).some((entry) => entry.agentId === item.agentId)).toBe(false)
     expect(queryCatalog(filters, listItems, fullText).map((entry) => entry.agentId)).toEqual([item.agentId])
@@ -90,10 +98,7 @@ describe("route-projection", () => {
   })
 
   it("restores deep-link state and writes it back to query params", () => {
-    const routeState = readRouteStateFromSearch(
-      "?q=architect&source=everything-claude-code&content=zh-CN&type=architect&agent=architect&variant=zh-CN",
-      meta
-    )
+    const routeState = readRouteStateFromSearch("?q=architect&source=everything-claude-code&content=zh-CN&type=architect&agent=architect&variant=zh-CN", meta)
 
     expect(routeState.filters.query).toBe("architect")
     expect(routeState.filters.sourceId).toBe("everything-claude-code")

@@ -97,11 +97,7 @@ export function buildFilterOptions(meta: CatalogMeta): CatalogFilterOptions {
  * or when `fullText` (lower-cased variant title, summary and plain text from loaded search
  * shards, keyed by agentId) contains it. Ordering is the relevance score, then name.
  */
-export function queryCatalog(
-  filters: FilterState,
-  items: CatalogListItem[],
-  fullText: ReadonlyMap<string, string> = new Map()
-): CatalogListItem[] {
+export function queryCatalog(filters: FilterState, items: CatalogListItem[], fullText: ReadonlyMap<string, string> = new Map()): CatalogListItem[] {
   const normalizedQuery = filters.query.trim().toLowerCase()
 
   return items
@@ -170,10 +166,7 @@ export function resolveAgentDetail(payload: AgentDetailPayload | null, requested
   }
 }
 
-export function pickDetailLanguage(
-  item: Pick<CatalogListItem, "availableLanguages" | "defaultLanguage">,
-  requestedLanguage: ContentLanguage | null
-): ContentLanguage {
+export function pickDetailLanguage(item: Pick<CatalogListItem, "availableLanguages" | "defaultLanguage">, requestedLanguage: ContentLanguage | null): ContentLanguage {
   if (requestedLanguage && item.availableLanguages.includes(requestedLanguage)) {
     return requestedLanguage
   }
@@ -189,10 +182,7 @@ export function projectDetailLanguageToUiLocale(language: ContentLanguage | null
   return resolveUiLocale(language)
 }
 
-export function deriveDetailUiLocale(
-  language: ContentLanguage | null | undefined,
-  fallbackLocale: UiLocale = DEFAULT_UI_LOCALE
-): UiLocale {
+export function deriveDetailUiLocale(language: ContentLanguage | null | undefined, fallbackLocale: UiLocale = DEFAULT_UI_LOCALE): UiLocale {
   return projectDetailLanguageToUiLocale(language) ?? fallbackLocale
 }
 
@@ -253,10 +243,7 @@ export function buildAgentPath(agentId: string): string {
   return `/agents/${agentId}/`
 }
 
-export function buildAgentLanguagePath(
-  item: Pick<CatalogListItem, "agentId" | "defaultLanguage">,
-  language: ContentLanguage
-): string {
+export function buildAgentLanguagePath(item: Pick<CatalogListItem, "agentId" | "defaultLanguage">, language: ContentLanguage): string {
   if (language === item.defaultLanguage) {
     return buildAgentPath(item.agentId)
   }
@@ -264,9 +251,7 @@ export function buildAgentLanguagePath(
   return `/agents/${item.agentId}/${language}/`
 }
 
-export function buildAgentAlternatePaths(
-  item: Pick<CatalogListItem, "agentId" | "defaultLanguage" | "availableLanguages">
-): Record<ContentLanguage, string> {
+export function buildAgentAlternatePaths(item: Pick<CatalogListItem, "agentId" | "defaultLanguage" | "availableLanguages">): Record<ContentLanguage, string> {
   return Object.fromEntries(item.availableLanguages.map((language) => [language, buildAgentLanguagePath(item, language)]))
 }
 

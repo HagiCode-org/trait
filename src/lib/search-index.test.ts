@@ -1,21 +1,18 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { agentCatalogSnapshot } from "@/data/trait-catalog"
 import type { AgentCatalogItem, FilterState, SearchShardDescriptor } from "@/data/ui-constants"
 import { buildCatalogMeta, buildListItems, buildSearchShards } from "@/lib/catalog-loader"
-import {
-  FIRST_SEARCH_LANGUAGE,
-  buildSearchStatus,
-  clearSearchShardCache,
-  loadSearchShard,
-  mergeShardText,
-  selectShardsForSearch,
-} from "@/lib/search-index"
+import { FIRST_SEARCH_LANGUAGE, buildSearchStatus, clearSearchShardCache, loadSearchShard, mergeShardText, selectShardsForSearch } from "@/lib/search-index"
 import { queryCatalog } from "@/lib/route-projection"
 
 const shardDescriptors: SearchShardDescriptor[] = [
   { language: "ja-JP", url: "/data/search/ja-JP.aaaaaaaaaa.json", entryCount: 5 },
-  { language: FIRST_SEARCH_LANGUAGE, url: `/data/search/${FIRST_SEARCH_LANGUAGE}.bbbbbbbbbb.json`, entryCount: 9 },
+  {
+    language: FIRST_SEARCH_LANGUAGE,
+    url: `/data/search/${FIRST_SEARCH_LANGUAGE}.bbbbbbbbbb.json`,
+    entryCount: 9,
+  },
   { language: "zh-CN", url: "/data/search/zh-CN.cccccccccc.json", entryCount: 7 },
   { language: "tr", url: "/data/search/tr.dddddddddd.json", entryCount: 2 },
 ]
@@ -37,10 +34,26 @@ describe("search shard selection", () => {
 describe("search status model", () => {
   it("is idle with nothing to load, loading while shards are pending, incomplete after a failure, complete when all load", () => {
     expect(buildSearchStatus({ total: 0, loaded: 0, failed: 0 })).toEqual({ state: "idle" })
-    expect(buildSearchStatus({ total: 4, loaded: 1, failed: 0 })).toEqual({ state: "loading", loaded: 1, total: 4 })
-    expect(buildSearchStatus({ total: 4, loaded: 2, failed: 1 })).toEqual({ state: "loading", loaded: 2, total: 4 })
-    expect(buildSearchStatus({ total: 4, loaded: 3, failed: 1 })).toEqual({ state: "incomplete", loaded: 3, total: 4 })
-    expect(buildSearchStatus({ total: 4, loaded: 4, failed: 0 })).toEqual({ state: "complete", loaded: 4, total: 4 })
+    expect(buildSearchStatus({ total: 4, loaded: 1, failed: 0 })).toEqual({
+      state: "loading",
+      loaded: 1,
+      total: 4,
+    })
+    expect(buildSearchStatus({ total: 4, loaded: 2, failed: 1 })).toEqual({
+      state: "loading",
+      loaded: 2,
+      total: 4,
+    })
+    expect(buildSearchStatus({ total: 4, loaded: 3, failed: 1 })).toEqual({
+      state: "incomplete",
+      loaded: 3,
+      total: 4,
+    })
+    expect(buildSearchStatus({ total: 4, loaded: 4, failed: 0 })).toEqual({
+      state: "complete",
+      loaded: 4,
+      total: 4,
+    })
   })
 
   it("merges loaded shard text per agent", () => {
@@ -73,9 +86,7 @@ describe("shard loading", () => {
     let attempts = 0
     const fetchMock = vi.fn(async () => {
       attempts += 1
-      return attempts <= 2
-        ? new Response("nope", { status: 500 })
-        : new Response(JSON.stringify({ entries: { a: "x" } }), { status: 200 })
+      return attempts <= 2 ? new Response("nope", { status: 500 }) : new Response(JSON.stringify({ entries: { a: "x" } }), { status: 200 })
     })
 
     await expect(loadSearchShard(shardDescriptors[1], fetchMock as unknown as typeof fetch)).rejects.toThrow()
@@ -88,15 +99,18 @@ describe("search coverage against the previous single-index implementation", () 
   it("returns the same result counts for a sample of single-word queries on the same catalog", () => {
     const snapshot = agentCatalogSnapshot
     const items = buildListItems(snapshot)
-    const fullText = mergeShardText(
-      buildSearchShards(snapshot).map((shard) => (JSON.parse(shard.json) as { entries: Record<string, string> }).entries)
-    )
+    const fullText = mergeShardText(buildSearchShards(snapshot).map((shard) => (JSON.parse(shard.json) as { entries: Record<string, string> }).entries))
     const meta = buildCatalogMeta(snapshot)
     expect(meta.totalAgents).toBe(items.length)
 
     const sampleQueries = ["reviewer", "architect", "planner", "security", "typescript", "build", "kotlin", "gradle", "agent", "plan"]
     for (const query of sampleQueries) {
-      const filters: FilterState = { query, sourceId: "all", contentLanguage: "all", agentType: "all" }
+      const filters: FilterState = {
+        query,
+        sourceId: "all",
+        contentLanguage: "all",
+        agentType: "all",
+      }
       const previous = legacyQueryCount(filters, snapshot.items)
       const current = queryCatalog(filters, items, fullText).length
 

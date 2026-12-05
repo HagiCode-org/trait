@@ -2,7 +2,7 @@
 
 import { act, type ComponentProps } from "react"
 import { createRoot } from "react-dom/client"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { agentCatalogSnapshot } from "@/data/trait-catalog"
 import { buildEntryPayload } from "@/lib/catalog-loader"
@@ -56,14 +56,17 @@ describe("AgentDetailPageShell", () => {
   it("loads another language from the per-entry JSON, with a loading state until it arrives", async () => {
     const pagePayload = buildEntryPayload(item, agentCatalogSnapshot, "en")
     let resolveEntry: (response: Response) => void = () => undefined
-    const fetchMock = vi.fn(() => new Promise<Response>((resolve) => {
-      resolveEntry = resolve
-    }))
+    const fetchMock = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          resolveEntry = resolve
+        }),
+    )
     vi.stubGlobal("fetch", fetchMock)
 
     await renderDetail({ payload: pagePayload, initialLanguage: "en" })
     act(() => {
-      (getRequiredElement('[data-detail-language="zh-CN"]') as HTMLElement).click()
+      ;(getRequiredElement('[data-detail-language="zh-CN"]') as HTMLElement).click()
     })
 
     expect(container.querySelector('[data-testid="entry-body-loading"]')).not.toBeNull()
@@ -71,7 +74,11 @@ describe("AgentDetailPageShell", () => {
     expect(fetchMock).toHaveBeenCalledWith("/data/agents/architect.json")
 
     await act(async () => {
-      resolveEntry(new Response(JSON.stringify(buildEntryPayload(item, agentCatalogSnapshot)), { status: 200 }))
+      resolveEntry(
+        new Response(JSON.stringify(buildEntryPayload(item, agentCatalogSnapshot)), {
+          status: 200,
+        }),
+      )
       await new Promise((resolve) => setTimeout(resolve, 0))
     })
 
@@ -88,13 +95,18 @@ describe("AgentDetailPageShell", () => {
 
     await renderDetail({ payload: pagePayload, initialLanguage: "en" })
     act(() => {
-      (getRequiredElement('[data-detail-language="zh-CN"]') as HTMLElement).click()
+      ;(getRequiredElement('[data-detail-language="zh-CN"]') as HTMLElement).click()
     })
     await waitForElement('[data-testid="entry-body-failed"]')
 
-    fetchMock.mockImplementationOnce(async () => new Response(JSON.stringify(buildEntryPayload(item, agentCatalogSnapshot)), { status: 200 }))
+    fetchMock.mockImplementationOnce(
+      async () =>
+        new Response(JSON.stringify(buildEntryPayload(item, agentCatalogSnapshot)), {
+          status: 200,
+        }),
+    )
     await act(async () => {
-      (getRequiredElement('[data-testid="entry-body-failed"] button') as HTMLElement).click()
+      ;(getRequiredElement('[data-testid="entry-body-failed"] button') as HTMLElement).click()
       await new Promise((resolve) => setTimeout(resolve, 0))
     })
     await waitForAbsence('[data-testid="entry-body-failed"]')
@@ -142,7 +154,7 @@ describe("AgentDetailPageShell", () => {
       initialLocale: "zh-CN",
     })
 
-    const enButton = getRequiredElement("[data-detail-language=\"en\"]") as HTMLAnchorElement
+    const enButton = getRequiredElement('[data-detail-language="en"]') as HTMLAnchorElement
     act(() => {
       enButton.click()
     })
@@ -157,7 +169,7 @@ describe("AgentDetailPageShell", () => {
   it("updates the canonical path when switching to another supported locale", async () => {
     await renderDetail()
 
-    const zhButton = getRequiredElement("[data-detail-language=\"zh-CN\"]") as HTMLAnchorElement
+    const zhButton = getRequiredElement('[data-detail-language="zh-CN"]') as HTMLAnchorElement
     act(() => {
       zhButton.click()
     })
@@ -299,17 +311,9 @@ describe("AgentDetailPageShell", () => {
   })
 })
 
-async function renderDetail(
-  props: Partial<ComponentProps<typeof AgentDetailPageShell>> = {}
-) {
+async function renderDetail(props: Partial<ComponentProps<typeof AgentDetailPageShell>> = {}) {
   await act(async () => {
-    root.render(
-      <AgentDetailPageShell
-        payload={props.payload ?? payload}
-        initialLanguage={props.initialLanguage ?? "en"}
-        initialLocale={props.initialLocale ?? "en"}
-      />
-    )
+    root.render(<AgentDetailPageShell payload={props.payload ?? payload} initialLanguage={props.initialLanguage ?? "en"} initialLocale={props.initialLocale ?? "en"} />)
     await Promise.resolve()
   })
 }

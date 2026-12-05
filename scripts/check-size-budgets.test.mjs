@@ -2,16 +2,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
 import { randomBytes } from "node:crypto"
-import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test"
 
-import {
-  CEILINGS,
-  collectRouteJavaScript,
-  extractAssetReferences,
-  extractStaticImports,
-  formatReport,
-  runSizeCheck,
-} from "./check-size-budgets.mjs"
+import { CEILINGS, collectRouteJavaScript, extractAssetReferences, extractStaticImports, formatReport, runSizeCheck } from "./check-size-budgets.mjs"
 
 let distDir
 
@@ -33,16 +26,13 @@ async function writeDistFile(relativePath, content) {
 async function writeFixtureSite({ homeExtra = "", detailId = "agent-one" } = {}) {
   await writeDistFile(
     "index.html",
-    `<html><head><script type="module" src="/_astro/home.js"></script></head><body>${homeExtra}<astro-island component-url="/_astro/HomeShell.js" renderer-url="/_astro/renderer.js"></astro-island></body></html>`
+    `<html><head><script type="module" src="/_astro/home.js"></script></head><body>${homeExtra}<astro-island component-url="/_astro/HomeShell.js" renderer-url="/_astro/renderer.js"></astro-island></body></html>`,
   )
   await writeDistFile(
     "agents/index.html",
-    `<html><head><link rel="modulepreload" href="/_astro/listing.js"></head><body><astro-island component-url="/_astro/ListingShell.js"></astro-island></body></html>`
+    `<html><head><link rel="modulepreload" href="/_astro/listing.js"></head><body><astro-island component-url="/_astro/ListingShell.js"></astro-island></body></html>`,
   )
-  await writeDistFile(
-    `agents/${detailId}/index.html`,
-    `<html><body><h1>Agent</h1><astro-island component-url="/_astro/DetailShell.js"></astro-island></body></html>`
-  )
+  await writeDistFile(`agents/${detailId}/index.html`, `<html><body><h1>Agent</h1><astro-island component-url="/_astro/DetailShell.js"></astro-island></body></html>`)
 
   await writeDistFile("_astro/home.js", `import"./shared.js";from"./shared.js";const lazy=()=>import("./lazy.js");export{lazy}`)
   await writeDistFile("_astro/shared.js", "export const shared = 1;")
@@ -105,7 +95,11 @@ describe("size check run", () => {
   it("fails with route, measure, actual and ceiling when a page exceeds its ceiling", async () => {
     await writeFixtureSite({ homeExtra: `<p>${randomBytes(4096).toString("hex")}</p>` })
 
-    const result = await runSizeCheck({ distDir, detailRoute: "agent-one", ceilings: { ...CEILINGS, homeHtml: 512 } })
+    const result = await runSizeCheck({
+      distDir,
+      detailRoute: "agent-one",
+      ceilings: { ...CEILINGS, homeHtml: 512 },
+    })
     const failure = result.failures.find((entry) => entry.route === "home" && entry.measure === "html gzip")
 
     expect(failure).toBeDefined()
@@ -131,7 +125,11 @@ describe("size check run", () => {
     const result = await runSizeCheck({ distDir, detailRoute: "not-built" })
 
     expect(result.failures).toContainEqual(
-      expect.objectContaining({ route: "detail", measure: "missing file", file: "agents/not-built/index.html" })
+      expect.objectContaining({
+        route: "detail",
+        measure: "missing file",
+        file: "agents/not-built/index.html",
+      }),
     )
   })
 
@@ -139,10 +137,18 @@ describe("size check run", () => {
     await writeFixtureSite()
     await writeDistFile("_astro/route-projection.abc123.js", randomBytes(8192).toString("hex"))
 
-    const result = await runSizeCheck({ distDir, detailRoute: "agent-one", ceilings: { ...CEILINGS, routeProjectionJs: 1024 } })
+    const result = await runSizeCheck({
+      distDir,
+      detailRoute: "agent-one",
+      ceilings: { ...CEILINGS, routeProjectionJs: 1024 },
+    })
 
     expect(result.failures).toContainEqual(
-      expect.objectContaining({ route: "_astro/route-projection.abc123.js", measure: "route-projection javascript gzip", ceiling: 1024 })
+      expect.objectContaining({
+        route: "_astro/route-projection.abc123.js",
+        measure: "route-projection javascript gzip",
+        ceiling: 1024,
+      }),
     )
   })
 

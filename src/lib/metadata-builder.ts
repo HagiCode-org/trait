@@ -303,12 +303,6 @@ function buildHagicodeOrganizationNode() {
     "@id": `${HAGICODE_MAIN_URL}#organization`,
     name: "HagiCode",
     url: HAGICODE_MAIN_URL,
-    sameAs: [
-      HAGICODE_MAIN_URL,
-      HAGICODE_DOCS_URL,
-      HAGICODE_COST_URL,
-      HAGICODE_SOUL_URL,
-      TRAIT_SITE_URL,
-    ],
+    sameAs: [HAGICODE_MAIN_URL, HAGICODE_DOCS_URL, HAGICODE_COST_URL, HAGICODE_SOUL_URL, TRAIT_SITE_URL],
   } satisfies OrganizationNode
 }

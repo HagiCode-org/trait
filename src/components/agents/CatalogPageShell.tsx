@@ -63,17 +63,11 @@ export function CatalogPageShell({ items, meta, searchShards, initialLocale = "e
     contentLanguage: routeState.filters.contentLanguage,
     shards: searchShards,
   })
-  const results = useMemo(
-    () => queryCatalog(routeState.filters, items, search.fullText),
-    [routeState.filters, items, search.fullText]
-  )
+  const results = useMemo(() => queryCatalog(routeState.filters, items, search.fullText), [routeState.filters, items, search.fullText])
 
-  const detailItem = routeState.detail.agentId ? itemsById.get(routeState.detail.agentId) ?? null : null
+  const detailItem = routeState.detail.agentId ? (itemsById.get(routeState.detail.agentId) ?? null) : null
   const entry = useAgentDetail(detailItem ? detailItem.agentId : null)
-  const drawer = useMemo(
-    () => buildDrawerState(routeState, detailItem, entry.state, meta),
-    [routeState, detailItem, entry.state, meta]
-  )
+  const drawer = useMemo(() => buildDrawerState(routeState, detailItem, entry.state, meta), [routeState, detailItem, entry.state, meta])
 
   const applyRouteState = useCallback((nextState: RouteState, historyMode: "push" | "replace") => {
     setRouteState(nextState)
@@ -141,7 +135,7 @@ export function CatalogPageShell({ items, meta, searchShards, initialLocale = "e
         },
         detail: routeState.detail,
       },
-      "replace"
+      "replace",
     )
   }
 
@@ -151,7 +145,7 @@ export function CatalogPageShell({ items, meta, searchShards, initialLocale = "e
         filters: defaultFilterState,
         detail: emptyDetailRouteState,
       },
-      "replace"
+      "replace",
     )
   }
 
@@ -161,10 +155,7 @@ export function CatalogPageShell({ items, meta, searchShards, initialLocale = "e
       return
     }
 
-    const preferredLanguage =
-      routeState.filters.contentLanguage !== "all"
-        ? pickDetailLanguage(item, routeState.filters.contentLanguage)
-        : pickDetailLanguage(item, language)
+    const preferredLanguage = routeState.filters.contentLanguage !== "all" ? pickDetailLanguage(item, routeState.filters.contentLanguage) : pickDetailLanguage(item, language)
 
     applyRouteState(
       {
@@ -174,7 +165,7 @@ export function CatalogPageShell({ items, meta, searchShards, initialLocale = "e
           language: preferredLanguage,
         },
       },
-      "push"
+      "push",
     )
   }
 
@@ -184,7 +175,7 @@ export function CatalogPageShell({ items, meta, searchShards, initialLocale = "e
         filters: routeState.filters,
         detail: emptyDetailRouteState,
       },
-      "push"
+      "push",
     )
   }
 
@@ -201,7 +192,7 @@ export function CatalogPageShell({ items, meta, searchShards, initialLocale = "e
           language,
         },
       },
-      "replace"
+      "replace",
     )
   }
 
@@ -265,12 +256,7 @@ export function CatalogPageShell({ items, meta, searchShards, initialLocale = "e
 }
 
 /** Maps the URL's `agent` parameter to what the drawer shows: not-found, loading, failed or ready. */
-function buildDrawerState(
-  routeState: RouteState,
-  listItem: CatalogListItem | null,
-  loadState: ReturnType<typeof useAgentDetail>["state"],
-  meta: CatalogMeta
-): DrawerState | null {
+function buildDrawerState(routeState: RouteState, listItem: CatalogListItem | null, loadState: ReturnType<typeof useAgentDetail>["state"], meta: CatalogMeta): DrawerState | null {
   if (!routeState.detail.agentId) {
     return null
   }

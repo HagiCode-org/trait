@@ -10,6 +10,4 @@ export const agentCatalogSnapshot = loadCatalogSnapshot()
 export const traitCatalog = agentCatalogSnapshot.items
 export const sourceCatalog = agentCatalogSnapshot.sources
 export const contentLanguages = Object.keys(agentCatalogSnapshot.languageIndex).sort((left, right) => left.localeCompare(right))
-export const agentTypes = Array.from(new Set(agentCatalogSnapshot.items.map((item) => item.type))).sort((left, right) =>
-  left.localeCompare(right)
-)
+export const agentTypes = Array.from(new Set(agentCatalogSnapshot.items.map((item) => item.type))).sort((left, right) => left.localeCompare(right))

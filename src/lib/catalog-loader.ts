@@ -110,10 +110,7 @@ export function buildListItems(snapshot: AgentCatalogSnapshot = catalogSnapshot)
 }
 
 /** One pre-resolved card per UI locale; the selection keeps the existing order and rng hook. */
-export function buildFeaturedCards(
-  snapshot: AgentCatalogSnapshot = catalogSnapshot,
-  options?: FeaturedSelectionOptions
-): Record<UiLocale, FeaturedCard[]> {
+export function buildFeaturedCards(snapshot: AgentCatalogSnapshot = catalogSnapshot, options?: FeaturedSelectionOptions): Record<UiLocale, FeaturedCard[]> {
   return selectFeaturedCardsByLocale(snapshot, options)
 }
 
@@ -127,11 +124,7 @@ export function buildDetailPayload(agentId: string, snapshot: AgentCatalogSnapsh
  * The payload for one entry. With `language`, only that language's variant is kept: a detail page
  * renders its own variant and loads the others from the per-entry JSON when the reader switches.
  */
-export function buildEntryPayload(
-  item: AgentCatalogItem,
-  snapshot: AgentCatalogSnapshot = catalogSnapshot,
-  language?: ContentLanguage
-): AgentDetailPayload {
+export function buildEntryPayload(item: AgentCatalogItem, snapshot: AgentCatalogSnapshot = catalogSnapshot, language?: ContentLanguage): AgentDetailPayload {
   return {
     item: buildDetailItem(item, language),
     source: snapshot.sources.find((source) => source.id === item.sourceId) ?? null,
@@ -154,7 +147,7 @@ export function buildDetailItem(item: AgentCatalogItem, language?: ContentLangua
     variants: Object.fromEntries(
       Object.entries(variants)
         .filter(([variantLanguage]) => language === undefined || variantLanguage === language)
-        .map(([variantLanguage, variant]) => [variantLanguage, toDetailVariant(variant)])
+        .map(([variantLanguage, variant]) => [variantLanguage, toDetailVariant(variant)]),
     ),
   }
 }

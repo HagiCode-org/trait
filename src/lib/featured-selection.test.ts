@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { agentCatalogSnapshot } from "@/data/trait-catalog"
 import type { AgentCatalogItem, AgentCatalogSnapshot, UiLocale } from "@/data/ui-constants"
@@ -8,10 +8,7 @@ import { FEATURED_SELECTION_SIZE, chunkFeaturedItems, selectFeaturedCardsByLocal
 describe("featured-selection", () => {
   it("selects 24 locale-compatible featured cards at build time", () => {
     const snapshot = createSnapshot({
-      items: [
-        ...Array.from({ length: 30 }, (_, index) => createAgentItem(index + 1, ["en", "zh-CN"])),
-        ...Array.from({ length: 10 }, (_, index) => createAgentItem(index + 101, ["en"])),
-      ],
+      items: [...Array.from({ length: 30 }, (_, index) => createAgentItem(index + 1, ["en", "zh-CN"])), ...Array.from({ length: 10 }, (_, index) => createAgentItem(index + 101, ["en"]))],
     })
 
     const selections = selectFeaturedCardsByLocale(snapshot, {
@@ -49,7 +46,10 @@ describe("featured-selection", () => {
     ]
 
     for (const snapshot of fixtures) {
-      const cardsByLocale = selectFeaturedCardsByLocale(snapshot, { targetSize: FEATURED_SELECTION_SIZE, rng: createDeterministicRng(0.37) })
+      const cardsByLocale = selectFeaturedCardsByLocale(snapshot, {
+        targetSize: FEATURED_SELECTION_SIZE,
+        rng: createDeterministicRng(0.37),
+      })
 
       for (const locale of uiLocales) {
         for (const card of cardsByLocale[locale]) {
@@ -77,11 +77,7 @@ describe("featured-selection", () => {
 
 /** The variant choice as it was in HomePageShell before pre-resolution. Kept only as the equivalence reference. */
 function legacyPickFeaturedVariant(item: AgentCatalogItem, locale: UiLocale) {
-  const candidates = locale === "zh-Hant"
-    ? ["zh-Hant", "zh-CN", "en"]
-    : locale.startsWith("zh")
-      ? [locale, "zh-CN", "en"]
-      : [locale, "en"]
+  const candidates = locale === "zh-Hant" ? ["zh-Hant", "zh-CN", "en"] : locale.startsWith("zh") ? [locale, "zh-CN", "en"] : [locale, "en"]
 
   for (const language of candidates) {
     const variant = item.variants[language]
@@ -122,7 +118,7 @@ function createAgentItem(id: number, availableLanguages: string[]): AgentCatalog
         rawUrl: `https://example.com/${agentId}/${language}?raw=1`,
         attributes: {},
       },
-    ])
+    ]),
   )
 
   return {

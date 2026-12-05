@@ -36,7 +36,7 @@ export function loadAgentDetail(agentId: string, fetchImpl: typeof fetch = fetch
     (error: unknown) => {
       inFlight.delete(agentId)
       throw error
-    }
+    },
   )
 
   inFlight.set(agentId, request)
@@ -75,11 +75,7 @@ function delay(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-export type AgentDetailLoadState =
-  | { status: "idle"; payload: null }
-  | { status: "loading"; payload: null }
-  | { status: "ready"; payload: AgentDetailPayload }
-  | { status: "failed"; payload: null }
+export type AgentDetailLoadState = { status: "idle"; payload: null } | { status: "loading"; payload: null } | { status: "ready"; payload: AgentDetailPayload } | { status: "failed"; payload: null }
 
 type TrackedLoad = { agentId: string | null; state: AgentDetailLoadState }
 
@@ -109,7 +105,7 @@ export function useAgentDetail(agentId: string | null): { state: AgentDetailLoad
         if (!cancelled) {
           setTracked({ agentId, state: { status: "failed", payload: null } })
         }
-      }
+      },
     )
 
     return () => {

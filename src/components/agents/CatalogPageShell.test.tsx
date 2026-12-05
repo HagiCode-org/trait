@@ -2,7 +2,7 @@
 
 import { act } from "react"
 import { createRoot } from "react-dom/client"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { agentCatalogSnapshot } from "@/data/trait-catalog"
 import { CatalogPageShell } from "@/components/agents/CatalogPageShell"
@@ -17,7 +17,11 @@ const actEnvironment = globalThis as typeof globalThis & {
 }
 
 const shards = buildSearchShards(agentCatalogSnapshot)
-const shardDescriptors = shards.map(({ language, url, entryCount }) => ({ language, url, entryCount }))
+const shardDescriptors = shards.map(({ language, url, entryCount }) => ({
+  language,
+  url,
+  entryCount,
+}))
 
 type FetchBehavior = "ok" | "fail" | "pending"
 let entryBehavior: FetchBehavior = "ok"
@@ -249,9 +253,7 @@ function installFetchMock() {
         }
 
         const payload = payloadById.get(agentId)
-        return Promise.resolve(
-          payload ? new Response(JSON.stringify(payload), { status: 200 }) : new Response("missing", { status: 404 })
-        )
+        return Promise.resolve(payload ? new Response(JSON.stringify(payload), { status: 200 }) : new Response("missing", { status: 404 }))
       }
 
       if (url.startsWith("/data/search/")) {
@@ -261,7 +263,7 @@ function installFetchMock() {
       }
 
       return Promise.reject(new Error(`Unexpected request: ${url}`))
-    })
+    }),
   )
 }
 
@@ -275,20 +277,13 @@ function shardRequestCount() {
 
 async function renderShell() {
   await act(async () => {
-    root.render(
-      <CatalogPageShell
-        items={buildListItems(agentCatalogSnapshot)}
-        meta={buildCatalogMeta(agentCatalogSnapshot)}
-        searchShards={shardDescriptors}
-        initialLocale="zh-CN"
-      />
-    )
+    root.render(<CatalogPageShell items={buildListItems(agentCatalogSnapshot)} meta={buildCatalogMeta(agentCatalogSnapshot)} searchShards={shardDescriptors} initialLocale="zh-CN" />)
     await Promise.resolve()
   })
 }
 
 function typeIntoSearch(value: string) {
-  const input = getRequiredElement('input[aria-label]') as HTMLInputElement
+  const input = getRequiredElement("input[aria-label]") as HTMLInputElement
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set
   act(() => {
     setter?.call(input, value)

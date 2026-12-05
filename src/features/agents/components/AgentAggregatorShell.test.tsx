@@ -2,7 +2,7 @@
 
 import { act } from "react"
 import { createRoot } from "react-dom/client"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { agentCatalogSnapshot } from "@/data/trait-catalog"
 import { defaultFilterState, emptyDetailRouteState, type FilterState } from "@/data/ui-constants"
@@ -52,7 +52,7 @@ function renderShell(filters: FilterState) {
         onCopyOriginal={() => {}}
         onRetryDetail={() => {}}
         onRetrySearch={() => {}}
-      />
+      />,
     )
   })
 }
@@ -108,7 +108,9 @@ describe("AgentAggregatorShell catalog_searched event", () => {
 
     advance(1)
     expect(capture).toHaveBeenCalledTimes(1)
-    expect(capture).toHaveBeenCalledWith("catalog_searched", { results_count: countFor({ ...defaultFilterState, query: "arc" }) })
+    expect(capture).toHaveBeenCalledWith("catalog_searched", {
+      results_count: countFor({ ...defaultFilterState, query: "arc" }),
+    })
   })
 
   it("sends one event when a filter is clearing back to the unfiltered list", () => {
@@ -117,7 +119,9 @@ describe("AgentAggregatorShell catalog_searched event", () => {
     advance(SETTLE_MS)
 
     expect(capture).toHaveBeenCalledTimes(1)
-    expect(capture).toHaveBeenLastCalledWith("catalog_searched", { results_count: agentCatalogSnapshot.items.length })
+    expect(capture).toHaveBeenLastCalledWith("catalog_searched", {
+      results_count: agentCatalogSnapshot.items.length,
+    })
   })
 
   it("sends a source filter change and no event when the settled state is unchanged", () => {
@@ -142,7 +146,9 @@ describe("AgentAggregatorShell catalog_searched event", () => {
     expect(capture).toHaveBeenCalledTimes(1)
     const [name, properties] = capture.mock.calls[0]
     expect(name).toBe("catalog_searched")
-    expect(properties).toEqual({ results_count: countFor({ ...defaultFilterState, query: "architect" }) })
+    expect(properties).toEqual({
+      results_count: countFor({ ...defaultFilterState, query: "architect" }),
+    })
     expect(Object.keys(properties)).toEqual(["results_count"])
     expect(JSON.stringify(properties)).not.toContain("architect")
   })

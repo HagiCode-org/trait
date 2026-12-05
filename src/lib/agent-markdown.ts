@@ -18,9 +18,7 @@ function serializeFrontmatter(attributes: MarkdownVariant["attributes"]) {
     return ""
   }
 
-  return entries
-    .map(([key, value]) => `${key}: ${serializeFrontmatterValue(value)}`)
-    .join("\n")
+  return entries.map(([key, value]) => `${key}: ${serializeFrontmatterValue(value)}`).join("\n")
 }
 
 function serializeFrontmatterValue(value: unknown) {

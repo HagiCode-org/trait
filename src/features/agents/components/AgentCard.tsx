@@ -12,12 +12,7 @@ type AgentCardProps = {
 const MAX_VISIBLE_TOOLS = 3
 
 export function AgentCard({ item, isActive, messages, onOpen }: AgentCardProps) {
-  const typeLabel =
-    item.type === "reviewer"
-      ? messages.typeReviewer
-      : item.type === "build-resolver"
-        ? messages.typeBuildResolver
-        : humanizeCatalogValue(item.type)
+  const typeLabel = item.type === "reviewer" ? messages.typeReviewer : item.type === "build-resolver" ? messages.typeBuildResolver : humanizeCatalogValue(item.type)
   const visibleTools = item.tools.slice(0, MAX_VISIBLE_TOOLS)
   const overflowTools = Math.max(0, item.tools.length - visibleTools.length)
   const detailHref = buildAgentPath(item.agentId)
@@ -28,16 +23,12 @@ export function AgentCard({ item, isActive, messages, onOpen }: AgentCardProps) 
       data-agent-card-id={item.agentId}
       className={[
         "catalog-card group flex h-full flex-col gap-5 rounded-[1.75rem] border p-5 text-left transition duration-200",
-        isActive
-          ? "border-[color:var(--surface-contrast)] bg-[color:var(--surface-highlight)]"
-          : "border-[color:var(--line-soft)] bg-[color:var(--surface-card)] hover:-translate-y-0.5",
+        isActive ? "border-[color:var(--surface-contrast)] bg-[color:var(--surface-highlight)]" : "border-[color:var(--line-soft)] bg-[color:var(--surface-card)] hover:-translate-y-0.5",
       ].join(" ")}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="font-display text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[color:var(--muted-ink)]">
-            {item.sourceLabel}
-          </p>
+          <p className="font-display text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[color:var(--muted-ink)]">{item.sourceLabel}</p>
           <h2 className="mt-3 font-display text-[1.9rem] leading-[0.98] tracking-[-0.04em] text-[color:var(--ink-strong)]">
             <a className="outline-none" href={detailHref}>
               {item.name}
@@ -49,9 +40,7 @@ export function AgentCard({ item, isActive, messages, onOpen }: AgentCardProps) 
         </span>
       </div>
 
-      <p className="text-sm leading-7 text-[color:var(--ink-soft)] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] overflow-hidden">
-        {item.summary}
-      </p>
+      <p className="text-sm leading-7 text-[color:var(--ink-soft)] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] overflow-hidden">{item.summary}</p>
 
       <div className="flex flex-wrap gap-2">
         {item.availableLanguages.map((language) => (

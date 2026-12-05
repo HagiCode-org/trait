@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi, type Mock } from "vitest"
+import { afterEach, describe, expect, it, vi, type Mock } from "vite-plus/test"
 
 import { SITE_POSTHOG_EVENTS, SITE_EVENT_STRING_MAX_LENGTH, captureSiteEvent } from "@/lib/posthog-events"
 

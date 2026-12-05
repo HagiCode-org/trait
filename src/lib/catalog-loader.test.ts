@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import {
   buildCatalogMeta,
@@ -84,7 +84,10 @@ describe("catalog-loader", () => {
     expect(new Set(languages).size).toBe(languages.length)
     for (const shard of shards) {
       expect(shard.url).toMatch(new RegExp(`^/data/search/${shard.language}\\.[0-9a-f]{10}\\.json$`))
-      const parsed = JSON.parse(shard.json) as { language: string; entries: Record<string, string> }
+      const parsed = JSON.parse(shard.json) as {
+        language: string
+        entries: Record<string, string>
+      }
       expect(parsed.language).toBe(shard.language)
       expect(Object.keys(parsed.entries)).toHaveLength(shard.entryCount)
     }
@@ -94,9 +97,7 @@ describe("catalog-loader", () => {
     expect(englishShard).toBeDefined()
     expect(architect).toBeDefined()
     const entries = JSON.parse(englishShard!.json).entries as Record<string, string>
-    expect(entries.architect).toBe(
-      [architect!.variants.en.title, architect!.variants.en.summary, architect!.variants.en.bodyPlainText].join(" ").toLowerCase()
-    )
+    expect(entries.architect).toBe([architect!.variants.en.title, architect!.variants.en.summary, architect!.variants.en.bodyPlainText].join(" ").toLowerCase())
   })
 
   it("serializes home and listing props without any body or bodyPlainText", () => {

@@ -11,16 +11,8 @@ export type FeaturedSelectionOptions = {
 export type FeaturedCardsByLocale = Record<UiLocale, FeaturedCard[]>
 
 /** Selects the featured items for each UI locale and resolves the variant each card shows. */
-export function selectFeaturedCardsByLocale(
-  snapshot: AgentCatalogSnapshot,
-  { targetSize = FEATURED_SELECTION_SIZE, rng = Math.random }: FeaturedSelectionOptions = {}
-): FeaturedCardsByLocale {
-  return Object.fromEntries(
-    uiLocales.map((locale) => [
-      locale,
-      selectFeaturedItems(snapshot.items, locale, targetSize, rng).map((item) => toFeaturedCard(item, locale)),
-    ])
-  ) as FeaturedCardsByLocale
+export function selectFeaturedCardsByLocale(snapshot: AgentCatalogSnapshot, { targetSize = FEATURED_SELECTION_SIZE, rng = Math.random }: FeaturedSelectionOptions = {}): FeaturedCardsByLocale {
+  return Object.fromEntries(uiLocales.map((locale) => [locale, selectFeaturedItems(snapshot.items, locale, targetSize, rng).map((item) => toFeaturedCard(item, locale))])) as FeaturedCardsByLocale
 }
 
 export function toFeaturedCard(item: AgentCatalogItem, locale: UiLocale): FeaturedCard {
@@ -57,7 +49,7 @@ function selectFeaturedItems(items: AgentCatalogItem[], locale: UiLocale, target
   for (const language of buildSelectionLanguageOrder(locale)) {
     const localizedItems = shuffleItems(
       items.filter((item) => item.availableLanguages.includes(language) && !seenAgentIds.has(item.agentId)),
-      rng
+      rng,
     )
 
     for (const item of localizedItems) {

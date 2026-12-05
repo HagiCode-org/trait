@@ -44,14 +44,7 @@ export function SiteHeader({ locale, messages, onLocaleChange }: SiteHeaderProps
               {messages.catalogTitle}
             </a>
             {links.map((link) => (
-              <a
-                key={link.id}
-                className="site-link-chip"
-                href={link.href}
-                aria-label={link.ariaLabel}
-                target={getSiteLinkTarget(link)}
-                rel={getSiteLinkRel(link)}
-              >
+              <a key={link.id} className="site-link-chip" href={link.href} aria-label={link.ariaLabel} target={getSiteLinkTarget(link)} rel={getSiteLinkRel(link)}>
                 {link.label}
               </a>
             ))}

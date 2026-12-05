@@ -8,18 +8,7 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(scriptDirectory, "..")
 const defaultLocalesRoot = path.join(projectRoot, "src/i18n/locales-source")
 const defaultGeneratedRoot = path.join(projectRoot, "src/i18n/locales")
-const expectedSourceLocales = [
-  "en-US",
-  "zh-CN",
-  "zh-Hant",
-  "ja-JP",
-  "ko-KR",
-  "de-DE",
-  "fr-FR",
-  "es-ES",
-  "pt-BR",
-  "ru-RU",
-]
+const expectedSourceLocales = ["en-US", "zh-CN", "zh-Hant", "ja-JP", "ko-KR", "de-DE", "fr-FR", "es-ES", "pt-BR", "ru-RU"]
 const expectedNamespaces = ["ui"]
 const runtimeLocaleBySourceLocale = {
   "en-US": "en",
@@ -102,8 +91,14 @@ async function readLocaleNamespace(localesRoot, locale, namespace) {
   const localeDirectory = path.join(localesRoot, locale)
   const ymlPath = path.join(localeDirectory, `${namespace}.yml`)
   const yamlPath = path.join(localeDirectory, `${namespace}.yaml`)
-  const ymlExists = await fs.access(ymlPath).then(() => true).catch(() => false)
-  const yamlExists = await fs.access(yamlPath).then(() => true).catch(() => false)
+  const ymlExists = await fs
+    .access(ymlPath)
+    .then(() => true)
+    .catch(() => false)
+  const yamlExists = await fs
+    .access(yamlPath)
+    .then(() => true)
+    .catch(() => false)
 
   assert(!(ymlExists && yamlExists), `Found both .yml and .yaml for ${locale}/${namespace}`)
   assert(ymlExists || yamlExists, `Missing YAML namespace file for ${locale}/${namespace}`)
@@ -138,11 +133,7 @@ function validateLocaleShape(baseMessages, targetMessages, locale) {
 
   for (const [keyPath, baseValue] of baseScalars) {
     const targetValue = targetScalars.get(keyPath)
-    assert.deepEqual(
-      collectPlaceholders(targetValue),
-      collectPlaceholders(baseValue),
-      `${locale}/ui.yml placeholder mismatch at ${keyPath}`,
-    )
+    assert.deepEqual(collectPlaceholders(targetValue), collectPlaceholders(baseValue), `${locale}/ui.yml placeholder mismatch at ${keyPath}`)
   }
 }
 
@@ -158,11 +149,7 @@ async function loadSourceResources(options = {}) {
   for (const locale of expectedLocales) {
     const localeDirectory = path.join(localesRoot, locale)
     const sourceEntries = await fs.readdir(localeDirectory, { withFileTypes: true })
-    const actualNamespaces = normalizeNames(
-      sourceEntries
-        .filter((entry) => entry.isFile() && /\.(?:ya?ml)$/u.test(entry.name))
-        .map((entry) => entry.name.replace(/\.(?:ya?ml)$/u, "")),
-    )
+    const actualNamespaces = normalizeNames(sourceEntries.filter((entry) => entry.isFile() && /\.(?:ya?ml)$/u.test(entry.name)).map((entry) => entry.name.replace(/\.(?:ya?ml)$/u, "")))
     assert.deepEqual(actualNamespaces, expectedNamespaces, `${locale} YAML namespaces must match expected Trait namespaces`)
     resources[locale] = await readLocaleNamespace(localesRoot, locale, "ui")
   }

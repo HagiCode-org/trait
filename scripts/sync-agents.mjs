@@ -33,12 +33,7 @@ const DISCOVERY_ADAPTERS = {
   recursive: discoverRecursiveMarkdownEntries,
 }
 
-export async function buildAgentCatalogSnapshot({
-  manifest = sourceManifest,
-  repoRootPath = repoRoot,
-  startedAt = new Date().toISOString(),
-  sourceMetricsFetcher = fetchSourceMetrics,
-} = {}) {
+export async function buildAgentCatalogSnapshot({ manifest = sourceManifest, repoRootPath = repoRoot, startedAt = new Date().toISOString(), sourceMetricsFetcher = fetchSourceMetrics } = {}) {
   const enabledSources = manifest.sources.filter((source) => source.enabled !== false)
   if (enabledSources.length === 0) {
     throw new Error("No enabled sources configured for agent sync.")
@@ -77,7 +72,7 @@ export async function buildAgentCatalogSnapshot({
       warnings: result.warnings,
       available: result.available,
       metrics: sourceMetrics.get(result.source.id),
-    })
+    }),
   )
 
   return {
@@ -108,9 +103,7 @@ async function main() {
   }
 
   if (usedStaleOutput) {
-    console.warn(
-      `[warn] Agent sync failed. Reusing stale snapshot from ${path.relative(repoRoot, outputPath)} lastSyncedAt=${snapshot.lastSyncedAt ?? "unknown"}.`
-    )
+    console.warn(`[warn] Agent sync failed. Reusing stale snapshot from ${path.relative(repoRoot, outputPath)} lastSyncedAt=${snapshot.lastSyncedAt ?? "unknown"}.`)
   } else {
     console.log(`Synced ${snapshot.items.length} agents from ${snapshot.sources.length} enabled sources to ${path.relative(repoRoot, outputPath)}`)
     console.log(`lastSyncedAt=${snapshot.lastSyncedAt}`)
@@ -206,9 +199,7 @@ async function verifySourceRoot(source, repoRootPath) {
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
-    throw new Error(
-      `Local source is not ready for ${source.id}: ${path.relative(repoRootPath, rootPath)} (${message}). Run \`pnpm run sync:agents:update-source\` first.`
-    )
+    throw new Error(`Local source is not ready for ${source.id}: ${path.relative(repoRootPath, rootPath)} (${message}). Run \`pnpm run sync:agents:update-source\` first.`)
   }
 }
 
@@ -238,9 +229,7 @@ async function collectCanonicalMarkdownPaths(source, rootPath, repoRootPath) {
   const scanRootExists = canonicalBaseDir ? await isDirectory(scanRoot) : true
 
   if (!scanRootExists) {
-    throw new Error(
-      `Canonical discovery root is unavailable for ${source.id}: ${path.relative(repoRootPath, scanRoot)}.`
-    )
+    throw new Error(`Canonical discovery root is unavailable for ${source.id}: ${path.relative(repoRootPath, scanRoot)}.`)
   }
 
   const markdownFiles = await collectMarkdownFiles(scanRoot, canonicalBaseDir)
@@ -304,9 +293,7 @@ function discoverRecursiveMarkdownEntries({ source, canonicalPaths }) {
 
     const conflict = seen.get(agentId)
     if (conflict) {
-      warnings.push(
-        `Slug collision for ${source.id}: "${canonicalPath}" conflicts with "${conflict}". Skipping duplicate canonical entry.`
-      )
+      warnings.push(`Slug collision for ${source.id}: "${canonicalPath}" conflicts with "${conflict}". Skipping duplicate canonical entry.`)
       continue
     }
 
@@ -348,11 +335,7 @@ async function buildCatalogItem({ source, entry, repoRootPath, variantDirectorie
       continue
     }
 
-    const sourcePath = mapCanonicalPathToVariantPath(
-      entry.canonicalPath,
-      source.discovery.canonical.baseDir,
-      variantDirectory.directory
-    )
+    const sourcePath = mapCanonicalPathToVariantPath(entry.canonicalPath, source.discovery.canonical.baseDir, variantDirectory.directory)
 
     const result = await readVariant({
       source,
@@ -388,8 +371,7 @@ async function buildCatalogItem({ source, entry, repoRootPath, variantDirectorie
   const type = inferAgentType(entry.agentId, canonicalVariant)
   const allVariants = availableLanguages.map((language) => variants[language]).filter(Boolean)
   const tools = dedupeStrings(allVariants.flatMap((variant) => toStringArray(variant.attributes.tools)))
-  const model =
-    canonicalVariant.attributes.model ?? findFirstValue(availableLanguages, (language) => variants[language]?.attributes.model)
+  const model = canonicalVariant.attributes.model ?? findFirstValue(availableLanguages, (language) => variants[language]?.attributes.model)
   const tags = buildTags(entry.agentId, type, allVariants)
 
   return {
@@ -465,15 +447,13 @@ function buildLanguageIndex(items) {
   return Object.fromEntries(
     Object.entries(index)
       .sort(([left], [right]) => left.localeCompare(right))
-      .map(([language, agentIds]) => [language, agentIds.sort((left, right) => left.localeCompare(right))])
+      .map(([language, agentIds]) => [language, agentIds.sort((left, right) => left.localeCompare(right))]),
   )
 }
 
 function buildSourceSnapshot({ source, items, trackedAgents, lastSyncedAt, warnings, available, metrics }) {
   const sourceItems = items.filter((item) => item.sourceId === source.id)
-  const languages = Array.from(new Set(sourceItems.flatMap((item) => item.availableLanguages))).sort((left, right) =>
-    left.localeCompare(right)
-  )
+  const languages = Array.from(new Set(sourceItems.flatMap((item) => item.availableLanguages))).sort((left, right) => left.localeCompare(right))
 
   return {
     id: source.id,
@@ -511,7 +491,7 @@ async function fetchSourceMetrics(sources, { fetchedAt }) {
       const pendingMetrics = repoMetrics.get(source.repo) ?? fetchGithubRepoMetrics(source.repo, fetchedAt)
       repoMetrics.set(source.repo, pendingMetrics)
       results.set(source.id, await pendingMetrics)
-    })
+    }),
   )
 
   return results
@@ -908,10 +888,12 @@ function dedupeStrings(values) {
 }
 
 function firstParagraph(body) {
-  return body
-    .split(/\n\s*\n/)
-    .map((block) => block.replace(/^#+\s*/, "").trim())
-    .find(Boolean) ?? ""
+  return (
+    body
+      .split(/\n\s*\n/)
+      .map((block) => block.replace(/^#+\s*/, "").trim())
+      .find(Boolean) ?? ""
+  )
 }
 
 function toPlainText(body) {

@@ -30,10 +30,7 @@ export type UseLocaleOptions = {
   initializationMode?: "stored-preferred" | "explicit-preferred"
 }
 
-function readInitialLocale(
-  preferredLocale?: UiLocale,
-  initializationMode: UseLocaleOptions["initializationMode"] = "stored-preferred"
-): UiLocale {
+function readInitialLocale(preferredLocale?: UiLocale, initializationMode: UseLocaleOptions["initializationMode"] = "stored-preferred"): UiLocale {
   if (typeof window === "undefined") {
     return preferredLocale ?? DEFAULT_UI_LOCALE
   }
@@ -61,9 +58,7 @@ function readInitialLocale(
 }
 
 export function useLocale(preferredLocale?: UiLocale, options?: UseLocaleOptions) {
-  const [locale, setLocaleState] = useState<UiLocale>(() =>
-    readInitialLocale(preferredLocale, options?.initializationMode)
-  )
+  const [locale, setLocaleState] = useState<UiLocale>(() => readInitialLocale(preferredLocale, options?.initializationMode))
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, locale)
@@ -83,8 +78,5 @@ export function useLocale(preferredLocale?: UiLocale, options?: UseLocaleOptions
 }
 
 export function formatMessage(template: string, values: Record<string, string | number>) {
-  return Object.entries(values).reduce(
-    (message, [key, value]) => message.replace(`{{${key}}}`, String(value)),
-    template
-  )
+  return Object.entries(values).reduce((message, [key, value]) => message.replace(`{{${key}}}`, String(value)), template)
 }

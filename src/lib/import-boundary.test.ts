@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 // Client modules must not reach the generated catalog: no browser chunk may contain the
 // snapshot. This reads import specifiers, so it fails on any new static, dynamic or
@@ -11,15 +11,7 @@ const srcRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
 const serverOnlyModules = ["@/data/trait-catalog", "@/lib/catalog-loader"]
 
-const clientRoots = [
-  "components",
-  "features",
-  "i18n",
-  "lib/route-projection.ts",
-  "lib/search-index.ts",
-  "lib/agent-detail-data.ts",
-  "lib/featured-selection.ts",
-]
+const clientRoots = ["components", "features", "i18n", "lib/route-projection.ts", "lib/search-index.ts", "lib/agent-detail-data.ts", "lib/featured-selection.ts"]
 
 describe("client import boundary", () => {
   it("keeps server-only catalog modules out of every client module", () => {
@@ -67,11 +59,7 @@ function isClientSource(file: string) {
 
 function readImportSpecifiers(source: string): string[] {
   const specifiers: string[] = []
-  const patterns = [
-    /\bfrom\s+["']([^"']+)["']/g,
-    /\bimport\s+["']([^"']+)["']/g,
-    /\bimport\(\s*["']([^"']+)["']\s*\)/g,
-  ]
+  const patterns = [/\bfrom\s+["']([^"']+)["']/g, /\bimport\s+["']([^"']+)["']/g, /\bimport\(\s*["']([^"']+)["']\s*\)/g]
 
   for (const pattern of patterns) {
     for (const match of source.matchAll(pattern)) {

@@ -2,7 +2,7 @@
 
 import { act } from "react"
 import { createRoot } from "react-dom/client"
-import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test"
 
 import { HomePageShell } from "@/components/home/HomePageShell"
 import { uiLocales, type FeaturedCard, type SourceMeta, type UiLocale } from "@/data/ui-constants"
@@ -33,9 +33,7 @@ const featuredEnCard: FeaturedCard = {
   summary: "English planning specialist.",
 }
 
-const featuredByLocale = Object.fromEntries(
-  uiLocales.map((locale: UiLocale) => [locale, locale === "zh-CN" ? [featuredZhCard] : [featuredEnCard]])
-) as Record<UiLocale, FeaturedCard[]>
+const featuredByLocale = Object.fromEntries(uiLocales.map((locale: UiLocale) => [locale, locale === "zh-CN" ? [featuredZhCard] : [featuredEnCard]])) as Record<UiLocale, FeaturedCard[]>
 
 const sources: SourceMeta[] = [
   {
@@ -87,9 +85,7 @@ describe("HomePageShell", () => {
 
   it("highlights the gallery section and renders locale-specific featured cards", async () => {
     await act(async () => {
-      root.render(
-        <HomePageShell featuredByLocale={featuredByLocale} sources={sources} metrics={metrics} initialLocale="zh-CN" />
-      )
+      root.render(<HomePageShell featuredByLocale={featuredByLocale} sources={sources} metrics={metrics} initialLocale="zh-CN" />)
       await Promise.resolve()
     })
 

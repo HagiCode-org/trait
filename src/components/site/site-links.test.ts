@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { enMessages } from "@/i18n/locales/en"
 import { getHeaderNavigationLinks, getSiteLinkRel, getSiteLinkTarget, isFirstPartyHref } from "./SiteHeaderLinks"
@@ -7,12 +7,7 @@ describe("trait header links", () => {
   it("keeps only the site-specific destinations in the header", () => {
     const links = getHeaderNavigationLinks(enMessages)
 
-    expect(links.map((link) => link.href)).toEqual([
-      "https://docs.hagicode.com/",
-      "https://hagicode.com",
-      "https://soul.hagicode.com",
-      "https://discord.gg/qY662sJK",
-    ])
+    expect(links.map((link) => link.href)).toEqual(["https://docs.hagicode.com/", "https://hagicode.com", "https://soul.hagicode.com", "https://discord.gg/qY662sJK"])
     expect(links.map((link) => link.id)).toEqual(["docs", "website", "soul", "discord"])
   })
 
@@ -41,13 +36,7 @@ describe("trait header links", () => {
     expect(getSiteLinkRel({ href: "https://hagicode.com", openInNewTab: false })).toBeUndefined()
   })
 
-  it.each([
-    "https://docs.hagicode.com/",
-    "https://hagicode.com",
-    "https://HAGICODE.com/",
-    "https://github.com/HagiCode-org/site",
-    "/index-catalog.json",
-  ])("classifies %s as first-party", (href) => {
+  it.each(["https://docs.hagicode.com/", "https://hagicode.com", "https://HAGICODE.com/", "https://github.com/HagiCode-org/site", "/index-catalog.json"])("classifies %s as first-party", (href) => {
     expect(isFirstPartyHref(href)).toBe(true)
   })
 

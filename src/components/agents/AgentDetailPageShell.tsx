@@ -9,13 +9,7 @@ import { useAgentDetail } from "@/lib/agent-detail-data"
 import { buildAgentVariantMarkdown } from "@/lib/agent-markdown"
 import { copyText } from "@/lib/clipboard"
 import { captureSiteEvent } from "@/lib/posthog-events"
-import {
-  buildAgentLanguagePath,
-  humanizeCatalogValue,
-  pickDetailLanguage,
-  projectDetailLanguageToUiLocale,
-  resolveAgentDetail,
-} from "@/lib/route-projection"
+import { buildAgentLanguagePath, humanizeCatalogValue, pickDetailLanguage, projectDetailLanguageToUiLocale, resolveAgentDetail } from "@/lib/route-projection"
 
 type AgentDetailPageShellProps = {
   /** The page's entry. It holds this page's language variant; other languages load from the per-entry JSON. */
@@ -38,8 +32,7 @@ export function AgentDetailPageShell({ payload, initialLanguage, initialLocale =
   // The page payload covers its own language. Any other language loads the whole entry on demand.
   const pageCoversLanguage = Boolean(item.variants[activeLanguage])
   const entryLoad = useAgentDetail(pageCoversLanguage ? null : item.agentId)
-  const entryPayload =
-    pageCoversLanguage ? payload : entryLoad.state.status === "ready" ? entryLoad.state.payload : null
+  const entryPayload = pageCoversLanguage ? payload : entryLoad.state.status === "ready" ? entryLoad.state.payload : null
   const detail = useMemo(() => resolveAgentDetail(entryPayload, activeLanguage), [entryPayload, activeLanguage])
   const info: AgentDetailItem = detail?.item ?? item
   const entryFailed = !pageCoversLanguage && entryLoad.state.status === "failed"
@@ -153,12 +146,8 @@ export function AgentDetailPageShell({ payload, initialLanguage, initialLocale =
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0 flex-1">
               <p className="font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[color:var(--section-muted)]">{info.sourceLabel}</p>
-              <h1 className="mt-4 font-display text-[clamp(3rem,6vw,5rem)] leading-[0.92] tracking-[-0.06em] text-[color:var(--section-text)]">
-                {info.name}
-              </h1>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-[color:var(--section-muted)] sm:text-[1rem]">
-                {detail ? detail.activeVariant.summary : info.summary}
-              </p>
+              <h1 className="mt-4 font-display text-[clamp(3rem,6vw,5rem)] leading-[0.92] tracking-[-0.06em] text-[color:var(--section-text)]">{info.name}</h1>
+              <p className="mt-4 max-w-3xl text-sm leading-7 text-[color:var(--section-muted)] sm:text-[1rem]">{detail ? detail.activeVariant.summary : info.summary}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 lg:justify-end">
@@ -169,11 +158,7 @@ export function AgentDetailPageShell({ payload, initialLanguage, initialLocale =
                 {copyLinkState === "done" ? messages.copied : copyLinkState === "failed" ? messages.copyFailed : messages.copyLink}
               </button>
               <button type="button" data-copy-action="raw" className="ghost-button" onClick={copyCurrentOriginal} disabled={!detail}>
-                {copyOriginalState === "done"
-                  ? messages.copied
-                  : copyOriginalState === "failed"
-                    ? messages.copyFailed
-                    : messages.copyOriginal}
+                {copyOriginalState === "done" ? messages.copied : copyOriginalState === "failed" ? messages.copyFailed : messages.copyOriginal}
               </button>
               <a className="secondary-button" href={detail ? detail.activeVariant.sourceUrl : info.sourceUrl} target="_blank" rel="noreferrer">
                 {messages.openSource}
@@ -261,7 +246,6 @@ export function AgentDetailPageShell({ payload, initialLanguage, initialLocale =
           </article>
         </section>
       </main>
-
     </div>
   )
 }

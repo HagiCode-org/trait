@@ -7,11 +7,7 @@ const distDir = path.resolve("dist")
 const expectedRoutes = [
   "/",
   "/agents/",
-  ...snapshotData.items.flatMap((item) =>
-    item.availableLanguages.map((language) =>
-      language === item.defaultLanguage ? `/agents/${item.agentId}/` : `/agents/${item.agentId}/${language}/`
-    )
-  ),
+  ...snapshotData.items.flatMap((item) => item.availableLanguages.map((language) => (language === item.defaultLanguage ? `/agents/${item.agentId}/` : `/agents/${item.agentId}/${language}/`))),
 ]
 
 const failures = []
@@ -34,7 +30,7 @@ for (const route of expectedRoutes) {
   check(
     rssLinks.every((href) => /^https:\/\/trait\.hagicode\.com\/rss(?:\.[A-Za-z0-9-]+)?\.xml$/u.test(href)),
     route,
-    "contains an unrelated RSS destination"
+    "contains an unrelated RSS destination",
   )
 }
 
@@ -44,9 +40,7 @@ check(catalogHtml.includes('data-testid="catalog-grid"'), "/agents/", "catalog c
 
 const firstItem = snapshotData.items[0]
 if (firstItem) {
-  const detailRoute = firstItem.defaultLanguage === "en"
-    ? `/agents/${firstItem.agentId}/`
-    : `/agents/${firstItem.agentId}/${firstItem.defaultLanguage}/`
+  const detailRoute = firstItem.defaultLanguage === "en" ? `/agents/${firstItem.agentId}/` : `/agents/${firstItem.agentId}/${firstItem.defaultLanguage}/`
   const detailHtml = await fs.readFile(resolveHtmlPath(detailRoute), "utf8")
   check(detailHtml.includes(`data-copy-action="link"`), detailRoute, "detail controls are missing from static HTML")
   check(detailHtml.includes(firstItem.name), detailRoute, "agent detail content is missing from static HTML")
