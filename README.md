@@ -35,3 +35,18 @@ It also includes the first-party `taciturn` trait from HagiCode, a prompt-level 
 - `/agents/[agentId]/[language]/` - canonical language-specific detail page for non-default variants
 
 Legacy root-level query links such as `/?agent=architect&variant=zh-CN` are redirected to `/agents/` and restored there.
+
+## Development
+
+The catalog is built from the `vendor/` git submodules, so clone with submodules or run `git submodule update --init --recursive` first. pnpm is pinned in `package.json`; run `corepack enable` once.
+
+```bash
+pnpm install
+pnpm run dev        # local dev server
+pnpm run sync:agents # refresh the catalog from the tracked sources
+pnpm run build      # full build with the SEO and size checks
+pnpm test           # unit tests
+pnpm run lint
+```
+
+See `AGENTS.md` for the rest of the commands and the generated files.

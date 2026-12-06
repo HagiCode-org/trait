@@ -27,7 +27,7 @@ pnpm run i18n:check
 pnpm run lint
 ```
 
-`pnpm run build` runs `prepare:i18n`, `sync:agents`, `astro check`, `astro build`, `seo:check` and `size:check`; the ESA host uses `pnpm run build:esa` (`esa.jsonc`), which syncs with `--allow-stale-output` and runs the same checks. `size:check` enforces gzip ceilings for the homepage, listing and first detail page, and the route-projection chunk (`scripts/check-size-budgets.mjs`, figures in `docs/catalog-payload-sizes.md`). `pnpm test` runs vitest over `src/**/*.test.ts(x)` and `scripts/**/*.test.mjs`.
+`pnpm run build` runs `prepare:i18n`, `sync:agents`, `astro check`, `astro build`, `seo:check` and `size:check`; the ESA host uses `pnpm run build:esa` (`esa.jsonc`), which syncs with `--allow-stale-output` and runs the same checks. `size:check` enforces gzip ceilings for the homepage, listing and first detail page, and the route-projection chunk (`scripts/check-size-budgets.mjs`, figures in `docs/catalog-payload-sizes.md`). `pnpm test` runs `pnpm run prepare:i18n` and then `vp test run` (Vite+ on Vitest, configured in `vitest.config.ts`) over `src/**/*.test.ts(x)` and `scripts/**/*.test.mjs`.
 
 ## Key Paths
 
