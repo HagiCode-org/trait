@@ -55,6 +55,7 @@ doctor:
     legacy-locale-path: []
     legacy-ui-language-literal:
       - scripts/agent-sources.mjs
+      - src/components/agents/AgentDetailPageShell.test.tsx # 测试选择器里的 Agent 内容语言属性值,不是 UI 语言字面量
       - scripts/sync-agents.test.mjs
       - src/components/home/HomePageShell.test.tsx
       - src/lib/agent-markdown.test.ts
