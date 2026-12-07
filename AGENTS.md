@@ -50,6 +50,7 @@ pnpm run lint
 - After editing `first-party/agents/*.md` (frontmatter `name` and single-line `description` required), run both `pnpm run sync:agents` and `pnpm run sync:agent-templates` and commit the generated outputs with the source; `sync:agents:update-source` only advances vendor submodules. Keywords in first-party text can alter inferred type/tags (see `inferTags` in `scripts/sync-agents.mjs`).
 - Keep `@hagicode/hagilight` and `@hagicode/hagilight-core` pinned to the same exact version. Analytics come from Hagilight (`BaseLayout.astro` renders the core GA/51LA components, the `hagilight()` integration injects PostHog); do not add site-owned analytics wrappers.
 - Do not hand-edit generated files; edit i18n YAML sources and run `pnpm run i18n:generate`. Deploys via `.github/workflows/trait-deploy-gh-pages.yml` (Node 24, recursive submodules).
+- Git: workflow form `local-hub-source` (see `hagi:repo-workflow`). Commit on `main` and `git push origin main` to the NAS hub. `.gitea/workflows/sync-main.yml` relays `main` to GitHub (fast-forward only, on push and every 30 minutes). Never push to the GitHub remote directly, and never force-push.
 
 ## PostHog Site Events
 
